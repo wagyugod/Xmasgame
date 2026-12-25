@@ -3,8 +3,9 @@
 Name the stock from its candlestick chart. Three lives, two 50/50s, and more points for fast answers and long streaks.
 
 - **All in:** double points if you're right, two lives gone if you're not. Three per run.
-- **Ranks:** climb from Intern to Legend.
+- **Ranks:** climb from Intern to Legend. Each rank has its own colours.
 - **Challenge a friend:** the link at the end of a run deals the same charts in the same order, with your score to beat.
+- **Surprises:** an elf runs along the candles now and then, and IREN always comes up in the first three charts.
 - **The story:** after each answer, one line on a day the stock really moved.
 
 `index.html` is the whole game in one file. It runs in any modern browser, including Safari on iOS 14.5 and later.
