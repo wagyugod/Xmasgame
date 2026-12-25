@@ -5,7 +5,7 @@ Name the stock from its candlestick chart. Three lives, two 50/50s, and more poi
 - **All in:** double points if you're right, two lives gone if you're not. Three per run.
 - **Ranks:** climb from Intern to Legend. Each rank has its own colours.
 - **Challenge a friend:** the link at the end of a run deals the same charts in the same order, with your score to beat.
-- **Surprises:** an elf runs along the candles now and then, and IREN always comes up in the first three charts. A right answer on a few companies brings visitors.
+- **Surprises:** an elf runs along the candles now and then, and IREN always comes up in the first three charts and Taiwan Semiconductor in the first five. A right answer on a few companies brings visitors.
 - **Five ranges:** 1 month to 20 years. The 10 and 20 year charts use a log scale.
 - **The story:** after each answer, one line on a day the stock really moved.
 

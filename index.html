@@ -857,11 +857,14 @@ const rank=n=>{let i=RANKS.length-1;while(n<RANKS[i][1])i--;return i};
 const HOME='https://wagyugod.github.io/Xmasgame/';
 let dare=null;
 const readDare=()=>{const m=/^#beat-(\d{1,7})-([0-9a-z]{1,6})$/.exec(location.hash);dare=m&&+m[1]?{goal:+m[1],seed:parseInt(m[2],36)}:null};
-/* IREN always comes up in the first three charts */
-const order=n=>{const a=shuffle(COS.map(c=>c.t).sort(),rand(n)),i=a.indexOf('IREN'),j=Math.abs(n)%3;if(i>2)[a[i],a[j]]=[a[j],a[i]];return a};
+/* IREN always comes up in the first three charts and Taiwan Semiconductor in the first five, in a spot IREN is not using */
+const order=n=>{const a=shuffle(COS.map(c=>c.t).sort(),rand(n)),m=Math.abs(n),swap=(i,j)=>{[a[i],a[j]]=[a[j],a[i]]};
+  if(a.indexOf('IREN')>2)swap(a.indexOf('IREN'),m%3);
+  if(a.indexOf('TSM')>4){let k=(m/3|0)%5;if(a[k]==='IREN')k=(k+1)%5;swap(a.indexOf('TSM'),k)}
+  return a};
 /* prefer a seed that opens with charts this player has not just seen */
 function newSeed(){
-  const seen=new Set([...prefs.seen,S.t]);seen.delete('IREN');let best=1,low=99;
+  const seen=new Set([...prefs.seen,S.t]);seen.delete('IREN');seen.delete('TSM');let best=1,low=99;
   for(let i=0;i<150&&low;i++){const n=1+Math.random()*2147483000|0,k=order(n).slice(0,12).filter(t=>seen.has(t)).length;if(k<low){low=k;best=n}}
   return best;
 }
