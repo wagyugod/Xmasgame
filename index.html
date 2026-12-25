@@ -109,7 +109,7 @@ header{flex:none;height:68px;display:flex;align-items:center;position:relative;z
 .badge.off{--f:var(--deep);--fe:transparent;--g:var(--soft)}.badge.off .gl{opacity:.55}
 [data-look=dark] .badge{--fe:#8e97bb;--g:var(--deep)}[data-look=dark] .badge.now{--fe:var(--goldEdge);--g:var(--goldInk)}[data-look=dark] .badge.off{--fe:transparent;--g:var(--soft)}
 #track{flex:1;height:12px;border-radius:6px;background:var(--deep);overflow:hidden}
-#track i{display:block;height:100%;border-radius:6px;background:var(--gold);min-width:12px;transition:width .6s var(--out)}
+#track i{display:block;height:100%;border-radius:6px;background:var(--gold);transform:translateX(-95%);transition:transform .6s var(--out)}
 #streak{display:flex;align-items:center;gap:4px;min-width:50px;justify-content:flex-end;color:var(--soft)}
 #streak svg{width:20px;height:22px;color:var(--soft);opacity:.55}
 #streak.on{color:var(--on)}#streak.on svg{color:#ff9a2e;opacity:1}
@@ -869,7 +869,7 @@ function hud(wait){
 function road(){
   const k=rank(S.score),at=RANKS[k][1],to=k<4?RANKS[k+1][1]:at+1;
   if(+$('road').dataset.k!==k||!$('road0').firstChild){$('road').dataset.k=k;$('road0').innerHTML=badge(k,'now');$('road1').innerHTML=k<4?badge(k+1,'off'):''}
-  $('track').firstElementChild.style.width=(k<4?clamp((S.score-at)/(to-at),0,1):1)*100+'%';
+  $('track').firstElementChild.style.transform=`translateX(${((k<4?clamp((S.score-at)/(to-at),.05,1):1)-1)*100}%)`;
   $('track').setAttribute('aria-label',k<4?`${RANKS[k][0]}, ${fmt(to-S.score)} points to ${RANKS[k+1][0]}`:'Legend');
 }
 /* all in: double points if right, two lives if wrong */
