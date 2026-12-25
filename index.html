@@ -490,6 +490,7 @@ const chart=(()=>{
   const font=(w=400)=>`${w} ${12*R}px Archivo, "Helvetica Neue", Arial, sans-serif`;
   const pill=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();g.fill()};
   const price=p=>p.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const short=p=>p>=1000?Math.round(p).toLocaleString('en-US'):price(p);
   const step=raw=>{const e=10**Math.floor(Math.log10(raw)),m=raw/e;return (m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*e};
   function build(){
     if(!co||!W)return;
@@ -569,14 +570,14 @@ const chart=(()=>{
       const b=bars[n-1],up=b.c>=b.o,y=Math.round(Y(b.c));
       g.strokeStyle=up?C.up:C.down;g.lineWidth=Math.max(1,R|0);g.setLineDash([2*R,3*R]);
       g.beginPath();g.moveTo(0,y+.5);g.lineTo(x1,y+.5);g.stroke();g.setLineDash([]);
-      tag(y,price(b.c),up?'#067d69':'#d3233a','#fff');
+      tag(y,short(b.c),up?'#067d69':'#d3233a','#fff');
     }
     /* crosshair */
     if(hover>=0){
       const x=Math.round(X(hover))+.5;
       g.strokeStyle=C.muted;g.lineWidth=Math.max(1,R|0);g.setLineDash([4*R,4*R]);
       g.beginPath();g.moveTo(x,0);g.lineTo(x,y1);if(hy<y1){g.moveTo(0,Math.round(hy)+.5);g.lineTo(x1,Math.round(hy)+.5)}g.stroke();g.setLineDash([]);
-      if(hy<y1)tag(hy,price(Math.max(0,lo+(bot-hy)/k)),C.ink,C.bg);
+      if(hy<y1)tag(hy,short(Math.max(0,lo+(bot-hy)/k)),C.ink,C.bg);
       const d=day(bars[hover].d),t=tf==='Monthly'?`${MON[d.getMonth()]} ${d.getFullYear()}`:`${MON[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
       g.font=font(600);const w=g.measureText(t).width+16*R,xx=clamp(x-w/2,0,x1-w);
       g.fillStyle=C.ink;pill(xx,y1+2*R,w,21*R,3*R);
