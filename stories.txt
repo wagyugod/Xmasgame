@@ -1,0 +1,119 @@
+AAL|2026-12-11||Oil sank to a four-month low, which makes jet fuel cheaper.
+AAPL|2026-07-31||A shortage of memory chips held back its iPhone forecast.
+ABNB|2026-08-07||Bookings sped up and the stock hit a four-year high.
+ADBE|2026-03-13||Its longtime CEO announced plans to step down.
+AMAT|2026-11-23||Chip stocks rebounded when Nvidia brought back Jensen Huang as CEO.
+AMD|2026-05-06||A strong quarter raised confidence in demand for its AI chips.
+AMZN|2026-07-31||Cloud sales surged, a sign that its huge AI spending was paying off.
+ASML|2026-11-05||Chip stocks sold off on worries about spending on data centers.
+AVGO|2026-11-20||An analyst reported that Google was cutting back on its custom AI chips.
+AXP|2026-02-27||Mass layoffs at Block stirred fears that AI will cost cardholders their jobs.
+BA|2026-10-27||It delivered fewer 737 Max jets than hoped, and results missed forecasts.
+BAC|2026-09-14||Its CEO warned that investment banking fees would drop.
+BBY|2026-05-28||Profit beat forecasts and sales at existing stores rose 2%.
+BKNG|2026-11-04||Travelers booked more rooms last quarter than it had forecast.
+BRK.B|2025-05-05||The first trading day after Warren Buffett said he would step down as CEO.
+C|2026-02-06||A rally across Wall Street carried the Dow past 50,000 for the first time.
+CAT|2026-10-29||Sales missed and its forecast was lukewarm, cooling a run fueled by AI data centers.
+CCL|2026-09-29||Record bookings, a record profit and a higher forecast.
+CMCSA|2026-12-08||Wolfe Research upgraded it ahead of the planned NBCUniversal spin-off.
+CMG|2026-07-30||More customers came back, and it raised its sales forecast.
+COIN|2026-03-04||Its CEO met privately with President Trump, who then backed the crypto industry.
+COST|2026-07-09||June sales came in below Wall Street’s high hopes.
+CRM|2026-08-27||Strong results and a partnership with Anthropic eased fears that AI would replace it.
+CRSP|2025-07-18||One of its directors bought $51 million of the stock.
+CRWD|2026-08-27||A strong quarter helped set off a rally in software stocks.
+CSCO|2026-05-14||Orders for AI gear drove a blowout quarter and a higher forecast.
+CVS|2026-11-04||It plans to split in two, with pharmacies on one side and insurance on the other.
+CVX|2026-12-11||Oil hit a four-month low on hopes of a calmer Middle East.
+DAL|2026-05-20||Oil fell below $100 a barrel on a report that a US-Iran deal was close.
+DASH|2025-11-06||Profit missed forecasts, and it warned that costs would keep rising.
+DDOG|2026-05-07||Results beat forecasts, with AI driving demand for its tools.
+DE|2026-02-19||Profit came in well above forecasts, and its outlook was upbeat.
+DECK|2026-01-30||Hoka and Ugg sold so well that it raised its forecast.
+DELL|2026-05-29||Booming sales of AI servers made for a blockbuster quarter.
+DG|2025-06-03||Sales beat forecasts as higher-income shoppers hunted for bargains.
+DIS|2026-05-06||Its first quarterly report under new CEO Josh D’Amaro beat forecasts.
+DPZ|2026-04-27||First-quarter sales and profit both missed forecasts.
+EBAY|2026-08-03||Analysts downgraded it over rising competition and spending on Depop.
+EL|2026-08-19||Results flew past forecasts as its turnaround took hold.
+ENPH|2026-02-04||A strong forecast, after a year of cuts to US solar subsidies.
+F|2026-05-13||Morgan Stanley talked up its new business selling batteries that store power.
+FCX|2026-04-23||Its giant copper mine in Indonesia was slower to ramp up than hoped.
+FDX|2026-05-04||Amazon launched a rival shipping service open to any business.
+FSLR|2026-02-25||It forecast sales of about $5 billion when Wall Street expected $6 billion.
+GE|2026-01-22||Shares slid even though profit and sales beat forecasts.
+GILD|2026-02-11||HIV and liver drugs pushed results past forecasts.
+GM|2026-01-27||It beat forecasts, raised its dividend and approved a $6 billion buyback.
+GOOGL|2026-10-29||A rare miss on both sales and profit.
+GS|2026-07-14||Record revenue from trading stocks helped profit nearly double.
+HD|2026-11-04||Housing stocks rallied after the midterms on hopes for lower mortgage rates.
+HOOD|2026-09-03||Bitcoin hit its highest since May, days after two Wall Street upgrades.
+HSY|2026-02-05||Its 2026 forecast was built on higher chocolate prices.
+IBM|2026-07-14||A profit warning caused its worst day ever.
+INTC|2026-10-30||Its worst day on record, after a weak forecast and slipping PC sales.
+INTU|2026-05-21||It said it would cut 17% of its staff to focus on AI.
+IREN|2026-07-30||Its co-CEO said customers want more computing power than it can build.
+ISRG|2026-07-17||It left its forecast for robotic surgeries unchanged, a sign of slower growth.
+JNJ|2025-07-16||It raised its sales forecast and expected a smaller hit from tariffs.
+JPM|2025-12-09||It warned that costs would rise by more than $9 billion in 2026.
+KHC|2025-09-02||It announced a split in two, with sauces and spreads in one company and groceries in the other.
+KO|2026-07-28||The World Cup lifted drink sales, and the stock hit a record.
+LCID|2026-07-15||It denied rumors that it was heading for bankruptcy.
+LLY|2026-04-30||It beat forecasts and raised its outlook for the year.
+LMND|2026-07-29||A weak outlook, plus a shake-up at the top.
+LMT|2026-07-23||Quarterly sales topped $20 billion, and it raised its forecast.
+LOW|2026-11-04||The midterm results set off a rally in housing stocks.
+LULU|2026-09-04||Sales fell 4% and it slashed its profit forecast.
+LYFT|2026-11-04||Strong delivery growth at Uber lifted ride-hailing stocks.
+MA|2026-02-23||A viral essay imagined AI agents shopping in ways that skip card fees.
+MAR|2026-08-03||Conflict in the Middle East hit its hotels there, and guidance was weak.
+MCD|2026-09-23||It pledged $8.5 billion to support franchisees, and investors balked at the cost.
+META|2026-09-21|11.4|Excitement over Muse, its new personal AI assistant.
+MRK|2026-08-19||Its cancer vaccine with Moderna succeeded in a late-stage trial.
+MRNA|2026-08-19||Its cancer vaccine kept melanoma patients cancer-free for longer in a late-stage trial.
+MRVL|2026-06-02||Nvidia’s Jensen Huang said it would become a trillion-dollar company.
+MSFT|2026-07-30||Strong results restored confidence in the AI boom.
+MSTR|2026-02-06||Bitcoin bounced, a day after its slide cost this stock 17%.
+MU|2026-05-26||UBS sharply raised its price target, and it was briefly worth $1 trillion.
+NEM|2026-01-30||Gold and silver crashed after Kevin Warsh was picked to lead the Fed.
+NFLX|2026-02-27||It walked away from buying Warner Bros. and collected a $2.8 billion breakup fee.
+NKE|2026-04-01||A weak outlook, blamed partly on oil prices and the Middle East.
+NOW|2026-10-29||It forecast slower growth, reviving fears that AI will replace its software.
+NVDA|2026-11-23||The board brought back Jensen Huang as CEO, less than two weeks after he resigned.
+ORCL|2025-09-10||Its best day since 1992, on a flood of orders for AI computing.
+OXY|2026-02-19||Profit beat forecasts, and selling its chemicals business cut its debt.
+PANW|2026-12-03||The NSA urged a faster move to encryption that quantum computers can’t break.
+PEP|2025-07-17||Sales growth picked up, and it improved its profit outlook.
+PFE|2025-09-30||It cut US prices on some drugs in a deal announced at the White House.
+PG|2026-10-22||Sales grew more than expected, and it raised its forecast.
+PGR|2026-07-15||Growth in premiums slowed, and profit slipped from a year earlier.
+PLTR|2026-08-04||A blowout quarter boosted optimism about AI spending.
+PM|2025-07-22||It shipped fewer Zyn nicotine pouches than expected.
+PYPL|2026-07-15||Stripe and Advent reportedly offered $53 billion to buy it.
+QCOM|2026-04-30||It said it would start shipping custom AI chips to a cloud giant this year.
+RCL|2026-01-29||An upbeat forecast for 2026, with demand for cruises still strong.
+RIVN|2026-02-13||Upgrades rolled in ahead of the R2, its rival to Tesla’s Model Y.
+SBUX|2026-04-29||Its turnaround picked up speed, and it raised its forecast.
+SHOP|2026-08-05||It beat forecasts and predicted another strong quarter.
+SMCI|2026-03-20||US prosecutors charged three people tied to the company with dodging export rules on AI servers.
+SNOW|2026-05-28||A strong quarter and a $6 billion deal with Amazon, all at once.
+SOFI|2026-10-27||Record revenue, up 44%, and a higher forecast for the year.
+T|2026-10-09|-9.8|SpaceX bought airwaves that could make it a rival phone network.
+TGT|2026-03-03||It laid out a multi-year plan to get growing again.
+TMUS|2026-10-09||SpaceX agreed to buy airwaves that T-Mobile had recently sold off.
+TSLA|2026-07-23||Profit missed forecasts while spending on AI and robots climbed.
+TSM|2026-11-23||Its best day since 2008, after Nvidia brought back Jensen Huang as CEO.
+TTWO|2026-11-10||It called preorders for Grand Theft Auto VI “unprecedented.”
+TXN|2026-04-23||Its best day since 2000, after a surprisingly strong forecast.
+UAL|2026-12-11||Airline stocks took off as oil prices plunged.
+UBER|2026-05-06||Bookings jumped 25%, and its forecast beat Wall Street’s.
+ULTA|2026-03-13||It warned that growth would slow this year.
+UNH|2026-01-27||Medicare proposed a smaller raise than expected, and it forecast lower revenue.
+UPS|2026-05-04||Amazon opened its delivery network to all comers.
+V|2026-04-29||A strong quarter and a new $20 billion buyback.
+VST|2026-11-04||Texas elected a governor who promised to halt new data centers.
+VZ|2026-01-30||Its best subscriber gains in years, plus a $25 billion buyback.
+WMT|2026-08-20||Sales growth disappointed, even though profit beat forecasts.
+XOM|2026-12-11||Its worst day since April 2025, as oil prices tumbled.
+ZM|2026-01-26||An analyst called its stake in the AI startup Anthropic a hidden gem.

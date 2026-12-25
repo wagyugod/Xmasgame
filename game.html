@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-16 0 96 96'%3E%3Cpath d='M32 5v86' stroke='%23089981' stroke-width='8' stroke-linecap='round'/%3E%3Crect x='5' y='17' width='54' height='62' rx='9' fill='%23089981'/%3E%3Cpath d='M45 37.5C44 31 38.5 28.5 32 28.5c-7.5 0-13 3.5-13 9.3 0 6.2 5.8 8.2 13 9.9s13.5 3.9 13.5 10.3c0 6.2-6 9.7-13.5 9.7-7.2 0-13-3-13.8-9.7' fill='none' stroke='%23fff' stroke-width='10.5'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="https://wagyugod.github.io/Xmasgame/icon.png">
-<meta name="claude:search" content="A stock chart guessing game. The player sees an unlabelled candlestick chart with 1 month, 1 year and 5 year views and picks the company from four options. Three lives, two 50/50s, streak multipliers and a speed bonus. Minimal trading-terminal look in light and dark, with sound. Also: stock quiz, guess the ticker, chart trivia, TradingView-style game.">
+<meta name="claude:search" content="A stock chart guessing game. The player sees an unlabelled candlestick chart with 1 month, 1 year and 5 year views and picks the company from four options. Three lives, two 50/50s, an all-in bet, streak multipliers, a speed bonus, ranks from Intern to Legend, links that challenge a friend on the same charts, and a line on each stock's biggest move. Minimal trading-terminal look in light and dark, with sound. Also: stock quiz, guess the ticker, chart trivia, TradingView-style game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,6 +62,7 @@ header{flex:none;height:68px;display:flex;align-items:center;gap:28px}
 .hud dt{font-size:14px;color:var(--muted)}
 .hud dd{font-weight:700;font-size:20px;line-height:1;white-space:nowrap}
 #score{display:inline-block;font-size:26px;font-stretch:112%;transform-origin:left center}
+#goal{margin-left:7px;font-size:16px;font-weight:600;color:var(--muted)}
 #mult{display:inline-block;color:var(--muted);font-size:16px;margin-left:6px;font-weight:600}
 #mult.on{color:var(--upText)}
 #lives{display:flex;gap:5px;position:relative;top:6px}
@@ -87,6 +88,8 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px}
 #legend span{color:var(--muted);flex:none}
 #ohlc{font-size:13px}
 #ohlc b{font-weight:500;color:var(--ink);margin-left:3px}
+#story{position:absolute;left:14px;top:0;margin:0;width:max-content;max-width:min(470px,calc(100% - 100px));padding:12px 16px 13px;border-radius:9px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);font-size:15px;line-height:1.4;pointer-events:none;text-wrap:pretty}
+#story b{display:block;font-weight:700;font-stretch:108%;margin-bottom:2px}
 .up{color:var(--upText)!important}.down{color:var(--downText)!important}
 .seg{display:flex;padding:3px;gap:2px;background:var(--fill);border-radius:8px}
 .seg button{height:34px;min-width:46px;padding:0 12px;border-radius:6px;font-size:14px;font-weight:600;color:var(--muted);transition:color .12s}
@@ -129,6 +132,11 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px}
 .ghost:not(:disabled):hover{background:var(--fill)}
 .ghost:disabled{color:var(--muted);opacity:.6}
 .ghost span{font-weight:450;color:var(--muted)}
+.tools{display:flex;gap:10px}
+#allin[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+#allin[aria-pressed=true] span{color:inherit;opacity:.7}
+.armed #opts .opt:not(.cut):not(.right):not(.wrong):not(.rest){box-shadow:inset 0 0 0 2px var(--ink)}
+.armed #speed i{background:var(--upText)}
 .solid{position:relative;overflow:hidden;background:var(--ink);color:var(--bg);min-width:128px}
 .solid:disabled{background:var(--fill2);color:var(--muted)}
 .solid>*{position:relative}
@@ -139,6 +147,9 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px}
 #msg{flex:1;display:flex;align-items:baseline;column-gap:14px;flex-wrap:wrap;line-height:1.25}
 #msg b{font-size:21px;font-weight:750;font-stretch:112%;letter-spacing:-.01em}
 #msg span{font-size:15px;color:var(--muted)}
+
+/* rank promotions and passing a friend's score */
+#toast{position:fixed;z-index:7;left:50%;top:84px;transform:translateX(-50%);padding:12px 20px;border-radius:9px;background:var(--ink);color:var(--bg);font-weight:650;font-size:16px;line-height:1.3;white-space:nowrap;pointer-events:none;opacity:0}
 
 /* start */
 #intro{display:flex;align-items:center;justify-content:space-between;gap:20px 48px;padding:16px 0 20px}
@@ -154,12 +165,23 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px}
 #over .top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
 #over h2{font-size:20px;font-weight:650;line-height:1.2}
 #final{font-size:clamp(72px,11vw,128px);line-height:.92;font-weight:800;font-stretch:118%;letter-spacing:-.035em;margin:8px 0 0 -.045em;font-variant-numeric:proportional-nums}
-#over .solid{height:60px;min-width:200px;font-size:18px}
-#over .top .r{display:flex;align-items:center;gap:20px}
+#over .btn{height:60px;font-size:18px;padding:0 24px}
+#over .solid{min-width:180px}
+#over .top .r{display:flex;align-items:center;gap:12px}
+#over .top .best{margin-right:12px}
 #curve{flex:1;min-height:170px;border:1px solid var(--line);border-radius:10px;background:var(--panel);position:relative;overflow:hidden}
 #curve svg{position:absolute;inset:0;width:100%;height:100%}
 #curve text{font:600 13px Archivo,Arial,sans-serif;fill:var(--ink)}
 #curve text.ax{font-weight:400;fill:var(--muted)}
+#ladder{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+#ladder li{font-size:14px;line-height:1.3;color:var(--muted);white-space:nowrap}
+#ladder li i{display:block;height:4px;margin-bottom:9px;background:var(--fill2);overflow:hidden}
+#ladder li:first-child i{border-radius:4px 0 0 4px}#ladder li:last-child i{border-radius:0 4px 4px 0}
+#ladder li i::after{content:"";display:block;height:100%;width:var(--w,0%);background:var(--ink)}
+#ladder li.now{color:var(--ink);font-weight:700}
+#ladder li span{display:block;font-weight:400;color:var(--muted);font-size:13px}
+#linkbox label{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+#linkbox input{width:100%;height:46px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--fill);color:var(--ink);font-size:16px}
 .stats{display:grid;grid-template-columns:repeat(3,auto) minmax(0,1fr);gap:16px 44px;align-items:start}
 .stats dt{font-size:14px;color:var(--muted)}
 .stats dd{font-size:24px;font-weight:700;font-stretch:112%;line-height:1.25;white-space:nowrap}
@@ -202,6 +224,15 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
   .hud .sc dt,.hud .lives dt{display:none}
   main{gap:10px}
   #mark{inset:0 50px 24px 0}
+  .dare .hud .st dt{display:none}
+  .hud{gap:14px}
+  #goal{font-size:14px;margin-left:5px}
+  #story{left:10px;padding:9px 12px 10px;font-size:14px;line-height:1.35;max-width:min(330px,calc(100% - 74px))}
+  #toast{top:70px;font-size:15px;padding:11px 16px}
+  .tools{gap:8px}.tools .btn{padding:0 12px;gap:7px;font-size:15px}
+  .tools span,#bonus{font-size:14px}
+  #ladder li{font-size:13px;white-space:normal;line-height:1.2}#ladder li span{font-size:12px;margin-top:2px}
+  #ladder li i{margin-bottom:7px}
   #legend{left:12px;right:58px;top:62px;font-size:13px;line-height:1.4}
   #who{font-size:15px}
   #ohlc{font-size:12px;column-gap:7px!important}
@@ -220,9 +251,10 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
   #intro{flex-direction:column;align-items:stretch;padding:8px 0 4px}
   #intro h2{font-size:32px;max-width:9.5em}
   #intro p{font-size:15px;margin-top:8px}
-  #intro .solid,#over .solid{width:100%;height:56px}
+  #intro .solid,#over .btn{width:100%;height:56px}
   #over{gap:16px;padding-top:4px}
-  #over .top .r{width:100%;flex-direction:column;align-items:stretch;gap:10px}
+  #over .top .r{width:100%;flex-direction:column;align-items:stretch;gap:8px}
+  #over .top .best{margin:0 0 2px}
   .stats{gap:12px}.stats dd{font-size:20px}.stats dt{font-size:13px}
 }
 @media(max-width:640px) and (max-height:640px){
@@ -245,12 +277,13 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
   #intro{padding:2px 0 0;gap:12px}
   #intro h2{font-size:26px}
   #intro p{font-size:14px;margin-top:6px}
-  #intro .solid,#over .solid{height:50px}
+  #intro .solid,#over .btn{height:46px}
+  #story{font-size:13px;padding:7px 10px 8px}
   #over{gap:12px}
   #final{font-size:60px;margin-top:4px}
   #curve{min-height:150px}
 }
-@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}.opt .ic path{animation-duration:.01ms!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.opt .ic path{animation-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -258,8 +291,8 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
   <header>
     <h1 class="brand"><svg width="21" height="32" viewBox="0 0 64 96" aria-hidden="true"><path d="M32 5v86" stroke="var(--up)" stroke-width="8" stroke-linecap="round"/><rect x="5" y="17" width="54" height="62" rx="9" fill="var(--up)"/><path d="M45 37.5C44 31 38.5 28.5 32 28.5c-7.5 0-13 3.5-13 9.3 0 6.2 5.8 8.2 13 9.9s13.5 3.9 13.5 10.3c0 6.2-6 9.7-13.5 9.7-7.2 0-13-3-13.8-9.7" fill="none" stroke="#fff" stroke-width="10.5"/></svg>Guess The $tonk</h1>
     <dl class="hud">
-      <div class="sc"><dt>Score</dt><dd><span id="score">0</span></dd></div>
-      <div><dt>Streak</dt><dd><span id="streak">0</span><span id="mult">×1</span></dd></div>
+      <div class="sc"><dt>Score</dt><dd><span id="score">0</span><span id="goal" hidden></span></dd></div>
+      <div class="st"><dt>Streak</dt><dd><span id="streak">0</span><span id="mult">×1</span></dd></div>
       <div class="lives"><dt>Lives</dt><dd id="lives" role="img" aria-label="3 lives left"></dd></div>
     </dl>
     <button class="icon" id="gear" aria-controls="settings" aria-label="Settings" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 6h8M15 6h3M2 14h3M10 14h8"/><circle cx="12.5" cy="6" r="2.4"/><circle cx="7.5" cy="14" r="2.4"/></svg></button>
@@ -273,6 +306,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
         <div><b id="who">Unknown stock</b><span id="tf"></span><span id="chg"></span></div>
         <div id="ohlc"></div>
       </div>
+      <p id="story" hidden></p>
       <div class="seg" id="ranges" role="group" aria-label="Time range">
         <button data-r="1M" aria-label="1 month">1M</button><button data-r="1Y" aria-label="1 year">1Y</button><button data-r="5Y" aria-label="5 years">5Y</button>
       </div>
@@ -281,8 +315,8 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
     <section id="deck">
       <div id="intro">
         <div>
-          <h2>Name the stock from its chart</h2>
-          <p>Three misses and you’re out. You get two 50/50s per run. Fast answers and long streaks are worth more.</p>
+          <h2 id="lead">Name the stock from its chart</h2>
+          <p id="rules">Three misses and you’re out. Fast answers and streaks score more. Go all in when you’re sure: double points, or two lives gone.</p>
         </div>
         <div class="go">
           <button class="btn solid" id="start" disabled>Loading prices</button>
@@ -293,8 +327,11 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
         <div id="speed" aria-hidden="true"><i></i></div>
         <div id="opts" role="group" aria-label="Which company is this?"></div>
         <div id="foot">
-          <button class="btn ghost" id="fifty">50/50 <span id="fiftyN">2 left</span></button>
-          <div id="bonus">Speed bonus <b>+100</b></div>
+          <div class="tools">
+            <button class="btn ghost" id="fifty">50/50 <span id="fiftyN">2 left</span></button>
+            <button class="btn ghost" id="allin" aria-pressed="false">All in <span id="allinN">3 left</span></button>
+          </div>
+          <div id="bonus"><span id="bonusL">Speed bonus</span> <b>+100</b></div>
           <div id="msg" role="status" hidden></div>
           <button class="btn solid" id="next" hidden><i id="fillbar"></i><span id="nextT">Next chart</span></button>
         </div>
@@ -304,9 +341,11 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
 
   <section id="over" hidden aria-label="Results">
     <div class="top">
-      <div><h2>Stopped out</h2><div id="final">0</div></div>
-      <div class="r"><div class="best" id="best1"></div><button class="btn solid" id="again">Play again</button></div>
+      <div><h2 id="verdict">Stopped out</h2><div id="final">0</div></div>
+      <div class="r"><div class="best" id="best1"></div><button class="btn ghost" id="share">Challenge a friend</button><button class="btn solid" id="again">Play again</button></div>
     </div>
+    <div id="linkbox" hidden><label for="link">Copy this link and send it</label><input id="link" readonly></div>
+    <ol id="ladder" aria-label="Rank"></ol>
     <div id="curve"><svg role="img" aria-label="Your score after each chart"></svg></div>
     <div class="stats" id="stats"></div>
   </section>
@@ -318,6 +357,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
   <div class="row"><label for="vol">Sound</label><input type="range" id="vol" min="0" max="100" step="1"><button class="icon" id="mute" aria-label="Mute"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5v5h3l4 3.5v-12l-4 3.5z"/><path class="on" d="M13 7.4a3.8 3.8 0 0 1 0 5.2M15.3 5a7 7 0 0 1 0 10"/><path class="off" d="M13.5 8l4 4M17.5 8l-4 4"/></svg></button></div>
   <small><span id="src"></span> Data from <a href="https://huggingface.co/datasets/defeatbeta/yahoo-finance-data">defeatbeta/yahoo-finance-data</a> (ODC-BY), adjusted for splits.</small>
 </div>
+<div id="toast" role="status" aria-live="polite"></div>
 <div id="flash"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 
@@ -330,11 +370,13 @@ const $=id=>document.getElementById(id), root=document.documentElement;
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)), fmt=n=>Math.round(n).toLocaleString('en-US');
 const easeOut=t=>1-(1-t)**4;
-const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+/* repeatable random numbers, so a shared link can deal the same charts */
+const rand=n=>()=>{n=n+0x6D2B79F5|0;let t=Math.imul(n^n>>>15,1|n);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const shuffle=(a,r=Math.random)=>{for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
 
 /* ---------- saved preferences ---------- */
-const prefs={best:0,vol:60,muted:false,mode:'',range:'1Y'};
+const prefs={best:0,vol:60,muted:false,mode:'',range:'1Y',seen:[]};
 try{Object.assign(prefs,JSON.parse(localStorage.getItem('tape-reader')||'{}'))}catch{}
 const save=()=>{try{localStorage.setItem('tape-reader',JSON.stringify(prefs))}catch{}};
 
@@ -375,7 +417,7 @@ function readColors(){for(const n of ['ink','bg','panel','muted','line','grid','
 /* ---------- candlestick chart ---------- */
 const chart=(()=>{
   const cv=$('cv'),g=cv.getContext('2d');
-  let W=0,H=0,R=1,co=null,range='1Y',bars=[],tf='',hover=-1,hy=0,intro=null,wave=null,raf=0,box={};
+  let W=0,H=0,R=1,co=null,range='1Y',bars=[],tf='',hover=-1,hy=0,ev='',intro=null,wave=null,raf=0,box={};
   const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const font=(w=400)=>`${w} ${12*R}px Archivo, "Helvetica Neue", Arial, sans-serif`;
   const pill=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();g.fill()};
@@ -455,6 +497,13 @@ const chart=(()=>{
     if(bright.length){g.fillStyle=wave.dir>0?C.ink:C.down;
       for(const [l,h1,a,z,l1,gl] of bright){g.globalAlpha=gl*.7;g.fillRect(l+((bw-ww)>>1),h1,ww,l1-h1);g.fillRect(l,a,bw,Math.max(1,z-a))}}
     g.globalAlpha=1;
+    /* the day the story is about */
+    const m=ip>=1?event():-1;
+    if(m>=0){
+      const b=bars[m],up=b.c>=b.o,x=X(m),y=up?Y(b.h)-11*R:Y(b.l)+11*R,w=Math.max(bw+4*R,7*R);
+      g.globalAlpha=.09;g.fillStyle=C.ink;g.fillRect(x-w/2,0,w,y1);g.globalAlpha=1;
+      g.beginPath();g.arc(x,y,6*R,0,7);g.fillStyle=C.panel;g.fill();g.beginPath();g.arc(x,y,4*R,0,7);g.fillStyle=C.ink;g.fill();
+    }
     /* last price */
     if(ip>=1){
       const b=bars[n-1],up=b.c>=b.o,y=Math.round(Y(b.c));
@@ -475,6 +524,18 @@ const chart=(()=>{
     }
     if(live)kick();
   }
+  const event=()=>{if(!ev||!bars.length||ev<bars[0].d)return -1;let i=bars.length-1;while(bars[i].d>ev)i--;return i};
+  /* where a w by h card hides the fewest candles; bottom left wins a tie */
+  function spot(w,h){
+    w*=R;h*=R;const p=10*R,lg=$('legend'),t0=(lg.offsetTop+lg.offsetHeight+8)*R,b0=box.y1-h-p,m=event();let best=[p,b0],low=Infinity;
+    for(const x of [p,box.x1-w-p])for(let y=b0;y>=t0;y-=8*R){
+      let c=(b0-y)*.02+(x>p?3*R:0);
+      bars.forEach((b,i)=>{const q=X(i);if(q<x-box.pitch||q>x+w+box.pitch)return;
+        const a=Y(b.h)-(i===m?20*R:0),z=Y(b.l)+(i===m?20*R:0),o=Math.min(z,y+h)-Math.max(a,y);if(o>0)c+=(o+3*R)*box.pitch/(8*R)*(i===m?900:1)});
+      if(c<low){low=c;best=[x,y]}
+    }
+    return best.map(v=>v/R);
+  }
   const kick=()=>{raf||(raf=requestAnimationFrame(draw))};
   function legend(){
     const b=bars[hover<0?bars.length-1:hover];if(!b)return;
@@ -488,7 +549,7 @@ const chart=(()=>{
   function size(){
     R=Math.min(3,window.devicePixelRatio||1);const r=cv.getBoundingClientRect();
     const w=Math.round(r.width*R),h=Math.round(r.height*R);if(!w||!h||(w===W&&h===H))return;
-    W=cv.width=w;H=cv.height=h;build();cancelAnimationFrame(raf);draw(performance.now());
+    W=cv.width=w;H=cv.height=h;build();cancelAnimationFrame(raf);draw(performance.now());placeStory();
   }
   const sizer=new ResizeObserver(size);sizer.observe(cv);
   const point=e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*R;hy=(e.clientY-r.top)*R;
@@ -501,6 +562,7 @@ const chart=(()=>{
   return{
     show(c,r,d=520){co=c;range=r;build();wave=null;intro=calm.matches?null:{t:performance.now(),d};kick()},
     pulse(dir){if(!calm.matches){wave={t:performance.now(),d:dir>0?760:560,dir,a:dir>0?20:13};kick()}},
+    mark(d){ev=d;kick()}, spot,
     paint(){readColors();legend();kick()}, get range(){return range}
   };
 })();
@@ -566,6 +628,9 @@ const snd=(()=>{
     wrong(){if(!ok())return;thump(125,34,0,.42,1);click(420,0,.06,.4,0,.8);low(155.56,.02,.24,.2);low(116.54,.17,.42,.24)},
     tally(n){if(!ok())return;for(let i=0;i<n;i++)click(2600+i*260,i*.038,.014,.1,0,5)},
     half(){if(!ok())return;click(700,0,.24,1.1,-.5,1,4200);click(1900,.1,.03,.45,-.4,3);click(1900,.2,.03,.45,.4,3);thump(190,80,.2,.12,.4)},
+    arm(on){if(!ok())return;if(!on){click(1500,0,.05,.35,0,2,500);return}thump(70,120,0,.3,.7);click(300,0,.2,.8,0,1.2,2600);bell(174.6,.12,.2,.7,1.414,1.2,.4);bell(261.6,.12,.12,.7,1.414,1.2,.4)},
+    allin(good){if(!ok())return;if(good)[0,7,12,16,19,24].forEach((s,i)=>bell(349.23*2**(s/12),.1+i*.055,.17,1.5,3.01,.7,.8,i%2?.4:-.4));else{thump(90,26,.2,.6,1);low(77.78,.34,.7,.26)}},
+    promote(){if(!ok())return;[0,5,9,12].forEach((s,i)=>bell(392*2**(s/12),i*.075,.17,i===3?1.5:.6,2,.7,.6,(i-1.5)*.2));thump(120,60,.22,.2,.4)},
     tick(){if(!ok())return;click(2400,0,.016,.22,0,3)},
     open(){if(!ok())return;for(const [f,v] of [[587.3,.3],[1174.7,.14],[1760,.07]])bell(f,0,v,1.8,1.414,.9,.6);thump(140,60,0,.14,.5)},
     close(){if(!ok())return;for(const [f,v,t] of [[293.7,.3,0],[233.1,.28,.26],[196,.34,.52]]){bell(f,t,v,1.9,1.414,.8,.7);thump(f/2,f/4,t,.3,.35)}},
@@ -597,20 +662,33 @@ const flash=(c,a)=>{const f=$('flash');f.style.boxShadow=`inset 0 0 ${Math.min(2
 
 /* ---------- game ---------- */
 const SPEED=20000;
-const fresh=()=>({phase:'start',deck:S?S.deck:[],t:'',opts:[],cut:[],pick:'',score:0,streak:0,top:0,lives:3,fifty:2,left:SPEED,log:[]});
+const fresh=()=>({phase:'start',seed:0,goal:0,t:'',opts:[],cut:[],pick:'',score:0,streak:0,top:0,lives:3,fifty:2,all:3,armed:false,left:SPEED,log:[]});
 let S=null;S=fresh();
 let clock=0,auto=null,shown=0,roll=0;
 const mult=s=>s>=10?3:s>=5?2:s>=3?1.5:1;
+const RANKS=[['Intern',0],['Analyst',500],['Trader',1500],['Fund Manager',4000],['Legend',10000]];
+const rank=n=>{let i=RANKS.length-1;while(n<RANKS[i][1])i--;return i};
+
+/* a run is decided by its seed: the order of the charts and the four options for each. "#beat-1592-k3x9z" is a friend's score and seed */
+const HOME='https://wagyugod.github.io/Xmasgame/';
+let dare=null;
+const readDare=()=>{const m=/^#beat-(\d{1,7})-([0-9a-z]{1,6})$/.exec(location.hash);dare=m&&+m[1]?{goal:+m[1],seed:parseInt(m[2],36)}:null};
+const order=n=>shuffle(COS.map(c=>c.t).sort(),rand(n));
+/* prefer a seed that opens with charts this player has not just seen */
+function newSeed(){
+  const seen=new Set([...prefs.seen,S.t]);let best=1,low=99;
+  for(let i=0;i<150&&low;i++){const n=1+Math.random()*2147483000|0,k=order(n).slice(0,12).filter(t=>seen.has(t)).length;if(k<low){low=k;best=n}}
+  return best;
+}
 
 function deal(){
-  if(!S.deck.length){S.deck=shuffle(COS.map(c=>c.t))}
-  if(S.deck.length>1&&S.deck[S.deck.length-1]===S.t)S.deck.reverse();
-  const t=S.deck.pop(),c=BY[t],round=S.log.length;
+  const round=S.log.length,n=COS.length,t=order(S.seed+(round/n|0))[round%n],c=BY[t],r=rand(S.seed+(round+1)*7919);
+  prefs.seen=[...prefs.seen.filter(x=>x!==t),t].slice(-45);save();
   /* wrong answers trade near the same price, so the axis alone never gives it away; later rounds also stay in the sector */
   const pc=lastPrice(c),hard=Math.min(1,round/14);
-  const foes=COS.filter(x=>x.t!==t).map(x=>[Math.abs(Math.log(lastPrice(x)/pc))*(1+hard*.6)+(x.g===c.g?0:.25+hard*1.1)+Math.random()*(1.1-hard*.4),x])
+  const foes=[...COS].sort((a,b)=>a.t<b.t?-1:1).filter(x=>x.t!==t).map(x=>[Math.abs(Math.log(lastPrice(x)/pc))*(1+hard*.6)+(x.g===c.g?0:.25+hard*1.1)+r()*(1.1-hard*.4),x])
     .sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1]);
-  Object.assign(S,{phase:'play',t,opts:shuffle([c,...foes]).map(x=>x.t),cut:[],pick:'',left:SPEED});
+  Object.assign(S,{phase:'play',t,opts:shuffle([c,...foes],r).map(x=>x.t),cut:[],pick:'',armed:false,left:SPEED});
   stage(true);
 }
 const ICON={right:'M4 10.5l4 4 8-9',wrong:'M5 5l10 10M15 5L5 15'};
@@ -624,13 +702,14 @@ function stage(anim){
     return b}));
   $('who').textContent='Unknown stock';
   $('mark').className='';$('mark').firstElementChild.textContent='?';$('mark').lastElementChild.textContent='';
-  $('msg').hidden=$('next').hidden=play;$('bonus').hidden=$('fifty').hidden=!play;
+  $('msg').hidden=$('next').hidden=play;$('bonus').hidden=!play;$('play').querySelector('.tools').hidden=!play;tellStory('');
   $('fifty').disabled=!S.fifty||S.cut.length>0;$('fiftyN').textContent=S.fifty?`${S.fifty} left`:'used';
-  chart.show(c,prefs.range,anim?520:1);
+  chart.show(c,prefs.range,anim?520:1);bet();
   hud();if(play){last=performance.now();tock()}else reveal();
 }
 function phase(){
   $('app').dataset.phase=S.phase;const over=S.phase==='over',start=S.phase==='start';
+  $('app').classList.toggle('dare',S.goal>0&&!start);
   $('over').hidden=!over;$('game').hidden=over;$('intro').hidden=!start;$('play').hidden=start||over;
 }
 const CANDLE='<svg viewBox="0 0 11 26" aria-hidden="true"><path d="M5.5 1v24" stroke="currentColor" stroke-width="1.6"/><rect x="1" y="6" width="9" height="14" rx="1" fill="currentColor"/></svg>';
@@ -640,8 +719,31 @@ function hud(wait){
   const L=$('lives');if(L.children.length!==3)L.innerHTML=CANDLE.repeat(3);
   [...L.children].forEach((s,i)=>s.classList.toggle('gone',i>=S.lives));
   L.setAttribute('aria-label',`${S.lives} ${S.lives===1?'life':'lives'} left`);
+  $('goal').hidden=!S.goal;$('goal').textContent='/ '+fmt(S.goal);
   if(!wait){shown=S.score;$('score').textContent=fmt(shown)}
 }
+/* all in: double points if right, two lives if wrong */
+const small=()=>innerWidth<=640;
+function bet(){
+  const b=$('allin'),ok=S.lives>1;b.disabled=!S.all||!ok;b.setAttribute('aria-pressed',S.armed);$('play').classList.toggle('armed',S.armed);
+  $('allinN').textContent=!S.all?'used':!ok?(small()?'locked':'needs 2 lives'):S.armed?'on':`${S.all} left`;
+  $('bonusL').textContent=S.armed?'To win':small()?'Speed':'Speed bonus';
+}
+function arm(){
+  if(S.phase!=='play'||!S.all||S.lives<2)return;S.armed=!S.armed;snd.arm(S.armed);bet();
+  if(S.armed&&!calm.matches)$('opts').animate([{transform:'scale(.985)'},{transform:'scale(1)'}],{duration:320,easing:'cubic-bezier(.16,1,.3,1)'});
+}
+/* short messages over the chart, one after the other */
+const news=[];let airing=null;
+function toast(txt,sound){news.push([txt,sound]);if(!airing)air()}
+function air(){
+  const n=news.shift();if(!n){airing=null;return}
+  $('toast').textContent=n[0];n[1]();const y=k=>calm.matches?'translate(-50%,0)':`translate(-50%,${k}px)`;
+  airing=$('toast').animate([{opacity:0,transform:y(-14)},{opacity:1,transform:y(0),offset:.1,easing:'linear'},{opacity:1,transform:y(0),offset:.86},{opacity:0,transform:y(-8)}],{duration:2100,easing:'cubic-bezier(.16,1,.3,1)'});
+  airing.onfinish=air;
+}
+function hush(){news.length=0;if(airing){airing.onfinish=null;airing.cancel();airing=null}clearTimeout(landing)}
+let landing=0;
 /* speed bonus clock */
 let last=0,held=false;
 function tock(){
@@ -651,7 +753,7 @@ function tock(){
     if(S.phase!=='play')return;
     const dt=Math.min(100,Math.max(0,now-last));last=now;if(!held)S.left=Math.max(0,S.left-dt);
     bar.style.transform=`scaleX(${S.left/SPEED})`;
-    const b=Math.ceil(S.left/SPEED*100);if(b!==shownB){shownB=b;num.textContent='+'+b}
+    let b=Math.ceil(S.left/SPEED*100);if(S.armed)b=Math.round((100+b)*mult(S.streak)*2);if(b!==shownB){shownB=b;num.textContent='+'+b}
     clock=requestAnimationFrame(run)};
   run(performance.now());
 }
@@ -665,30 +767,43 @@ function answer(t){
   if(S.phase!=='play'||S.cut.includes(t)||!S.opts.includes(t))return;
   const good=t===S.t,btn=[...$('opts').children].find(b=>b.dataset.t===t),ms=SPEED-S.left;
   cancelAnimationFrame(clock);S.phase='reveal';S.pick=t;
-  const speed=Math.ceil(S.left/SPEED*100);let pts=0,m=1,step=false;
-  if(good){m=mult(S.streak);S.streak++;S.top=Math.max(S.top,S.streak);step=mult(S.streak)>m;pts=Math.round((100+speed)*m);S.score+=pts}
-  else{S.streak=0;S.lives--}
-  S.log.push({t:S.t,pick:t,ok:good,pts,speed,m,ms,score:S.score});
+  const speed=Math.ceil(S.left/SPEED*100),all=S.armed,was=S.score,lost=all?2:1;let pts=0,m=1,step=false;
+  if(all){S.all--;S.armed=false;$('play').classList.remove('armed')}
+  if(good){m=mult(S.streak);S.streak++;S.top=Math.max(S.top,S.streak);step=mult(S.streak)>m;pts=Math.round((100+speed)*m*(all?2:1));S.score+=pts}
+  else{S.streak=0;S.lives=Math.max(0,S.lives-lost)}
+  S.log.push({t:S.t,pick:t,ok:good,pts,speed,m,ms,all,score:S.score});
   /* sound and colour land in the same frame as the click */
-  good?snd.right(S.streak,step):snd.wrong();
+  good?snd.right(S.streak,step):snd.wrong();if(all)snd.allin(good);
   const r=btn.getBoundingClientRect();
   phase();reveal();
-  chart.pulse(good?1:-1);flash(good?C.up:C.down,good?(step?.75:.42):.62);
-  fx.burst(r,good?(step?46:20):12,good);
+  chart.pulse(good?1:-1);flash(good?C.up:C.down,good?(all?.9:step?.75:.42):all?.9:.62);
+  fx.burst(all&&good?$('opts').getBoundingClientRect():r,good?(all?90:step?46:20):all?30:12,good);
   if(good){
-    if(!calm.matches){fly('+'+pts,r,step);if(step)$('mult').animate([{transform:'scale(1.6)'},{transform:'scale(1)'}],{duration:600,easing:'cubic-bezier(.16,1,.3,1)'})}
+    if(!calm.matches){fly('+'+pts,r,step||all);if(step)$('mult').animate([{transform:'scale(1.6)'},{transform:'scale(1)'}],{duration:600,easing:'cubic-bezier(.16,1,.3,1)'})}
     else rollScore();
   }else{
     navigator.vibrate?.(60);
     if(!calm.matches){
       $('board').animate([0,-7,6,-4,3,-1,0].map(x=>({transform:`translateX(${x}px)`})),{duration:320,easing:'ease-out'});
       btn.animate([0,-5,5,-3,2,0].map(x=>({transform:`translateX(${x}px)`})),{duration:280,easing:'ease-out'});
-      const life=$('lives').children[S.lives];life?.animate([{transform:'none',color:C.down,opacity:1},{transform:'translateY(5px)',color:C.down,opacity:1,offset:.35},{transform:'translateY(26px)',color:C.down,opacity:0,offset:.7},{transform:'none',color:C.down,opacity:0,offset:.71},{transform:'none',opacity:1}],{duration:760,easing:'ease-in'});
+      for(let i=0;i<lost;i++)$('lives').children[S.lives+i]?.animate([{transform:'none',color:C.down,opacity:1},{transform:'translateY(5px)',color:C.down,opacity:1,offset:.35},{transform:'translateY(26px)',color:C.down,opacity:0,offset:.7},{transform:'none',color:C.down,opacity:0,offset:.71},{transform:'none',opacity:1}],{duration:760,delay:i*110,fill:'backwards',easing:'ease-in'});
     }
   }
   hud(good);
+  /* passing the friend's score, then a promotion, once the points have landed */
+  const up=rank(S.score)>rank(was),beat=S.goal&&was<=S.goal&&S.score>S.goal;
+  if(up||beat){clearTimeout(landing);landing=setTimeout(()=>{if(beat)toast(`You passed ${fmt(S.goal)}`,snd.promote);if(up)toast(`Promoted to ${RANKS[rank(S.score)][0]}`,snd.promote)},calm.matches?60:760)}
   if(good)autoNext();
 }
+/* what moved this stock: one line, placed where the chart is emptiest */
+let tale=0;
+function tellStory(t){
+  clearTimeout(tale);const e=$('story'),s=t&&BY[t].s;e.hidden=true;chart.mark(s?s[0]:'');if(!s)return;
+  const m=Math.abs(s[1]),d=day(s[0]).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+  e.replaceChildren(el('b',s[1]<0?'down':'up',`${s[1]<0?'−':'+'}${m>=100?Math.round(m):m.toFixed(1)}% on ${d}`),s[2]);
+  tale=setTimeout(()=>{e.hidden=false;placeStory();if(!calm.matches)e.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:380,easing:'cubic-bezier(.16,1,.3,1)'})},calm.matches?1:520);
+}
+function placeStory(){const e=$('story');if(e.hidden)return;const [x,y]=chart.spot(e.offsetWidth,e.offsetHeight);e.style.left=x+'px';e.style.top=y+'px'}
 const clearFly=()=>document.querySelectorAll('.fly').forEach(e=>e.remove());
 function fly(txt,r,big){
   clearFly();const e=el('div','fly',txt);document.body.append(e);
@@ -708,14 +823,14 @@ function reveal(){
   const m=$('mark');m.firstElementChild.textContent=c.t;m.lastElementChild.textContent=c.n;m.className='shown';
   if(!calm.matches)m.animate([{clipPath:'inset(0 100% 0 0)',opacity:.3},{clipPath:'inset(0 0% 0 0)',opacity:.11}],{duration:760,easing:'cubic-bezier(.4,0,.2,1)'});
   const msg=$('msg');msg.replaceChildren();
-  if(good)msg.append(el('b','up',`+${log.pts} points`),el('span','',`100 base, ${log.speed} speed${log.m>1?`, ×${log.m} streak`:''}`));
-  else msg.append(el('b','down',`It was ${c.n}`),el('span','',S.lives?`${S.lives} ${S.lives===1?'life':'lives'} left`:'No lives left'));
-  $('bonus').hidden=$('fifty').hidden=true;msg.hidden=$('next').hidden=false;
+  if(good)msg.append(el('b','up',`+${log.pts} points`),el('span','',log.all?`${100+log.speed}${log.m>1?` ×${log.m} streak`:''} ×2 all in`:`100 base, ${log.speed} speed${log.m>1?`, ×${log.m} streak`:''}`));
+  else msg.append(el('b','down',`It was ${c.n}`),el('span','',(log.all?'All in lost two lives, ':'')+(S.lives?`${S.lives} ${S.lives===1?'life':'lives'} left`:log.all?'none left':'No lives left')));
+  tellStory(S.t);$('bonus').hidden=$('play').querySelector('.tools').hidden=true;msg.hidden=$('next').hidden=false;
   $('nextT').textContent=S.lives?'Next chart':'See results';
   $('next').focus({preventScroll:true});
 }
 /* a correct answer moves on by itself; touching the chart or ranges holds it */
-function autoNext(){auto=$('fillbar').animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:2100,easing:'linear'});auto.onfinish=()=>{auto=null;next()}}
+function autoNext(){auto=$('fillbar').animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:4200,easing:'linear'});auto.onfinish=()=>{auto=null;next()}}
 function hold(){if(auto){auto.onfinish=null;auto.cancel();auto=null}}
 function next(){
   if(S.phase!=='reveal')return;hold();clearFly();cancelAnimationFrame(roll);
@@ -729,19 +844,38 @@ function half(){
     if(!calm.matches)b.animate([{opacity:1,transform:'scale(1)'},{opacity:.3,transform:'scale(.97)',offset:.5},{opacity:.3,transform:'scale(1)'}],{duration:300,delay:i*90,fill:'backwards',easing:'ease-out'})});
   $('fifty').disabled=true;$('fiftyN').textContent=S.fifty?`${S.fifty} left`:'used';
 }
-function begin(){snd.init();snd.open();hold();const skip=S.t;S=fresh();S.t=skip;deal()}
+function begin(){
+  snd.init();snd.open();hold();hush();const seed=dare?dare.seed:newSeed();S=fresh();S.seed=seed;S.goal=dare?dare.goal:0;deal();
+}
 function finish(){
   const best=S.score>prefs.best;S.record=best&&S.score>0;if(best){prefs.best=S.score;save()}
-  S.phase='over';snd.close();if(S.record)snd.record();results(true);
+  dare=null;if(location.hash)try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+  hush();tellStory('');S.phase='over';snd.close();if(S.record)snd.record();results(true);
 }
 function results(anim){
   phase();const hit=S.log.filter(x=>x.ok),n=S.log.length,avg=S.log.reduce((a,x)=>a+x.ms,0)/n/1000;
   const f=$('final');if(anim&&!calm.matches&&S.score){const t0=performance.now();const run=now=>{const p=clamp((now-t0)/900,0,1);f.textContent=fmt(S.score*easeOut(p));if(p<1&&S.phase==='over')requestAnimationFrame(run)};run(t0)}else f.textContent=fmt(S.score);
   const b=$('best1');b.replaceChildren();if(S.record)b.append(el('b','up','New personal best'));else b.append('Personal best ',el('b','',fmt(prefs.best)));
+  const k=rank(S.score),gap=Math.abs(S.score-S.goal);
+  $('verdict').textContent=S.goal?(S.score>S.goal?`You beat ${fmt(S.goal)} by ${fmt(gap)}`:gap?`${fmt(gap)} short of ${fmt(S.goal)}`:`Level with ${fmt(S.goal)}`):k?`You made ${RANKS[k][0]}`:'Still an Intern';
+  $('verdict').className=S.goal?(S.score>S.goal?'up':gap?'down':''):'';
+  $('ladder').replaceChildren(...RANKS.map(([n,at],i)=>{const e=el('li',i===k?'now':'',n),bar=el('i'),to=i<4?RANKS[i+1][1]:at;
+    bar.style.setProperty('--w',(i<k||k===4?1:i>k?0:clamp((S.score-at)/(to-at),.04,1))*100+'%');
+    e.prepend(bar);e.append(el('span','',i===k+1?`${fmt(at-S.score)} to go`:fmt(at)));if(i===k)e.setAttribute('aria-current','true');return e}));
+  $('share').hidden=!S.score;$('share').textContent=S.goal?'Send your score back':'Challenge a friend';$('linkbox').hidden=true;
   const st=$('stats');st.replaceChildren();
   for(const [k,v] of [['Correct',`${hit.length} of ${n}`],['Best streak',S.top],['Average answer',avg>=19.95?'20s+':avg.toFixed(1)+'s']]){const d=el('dl');d.append(el('dt','',k),el('dd','',v));st.append(d)}
   const ul=el('ul','miss');for(const x of S.log.filter(x=>!x.ok)){const li=el('li');li.append(el('b','',`${BY[x.t].n} (${x.t})`),`, you said ${BY[x.pick].n}`);ul.append(li)}st.append(ul);
   curve();if(anim&&!calm.matches)$('curve').querySelector('.ln')?.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:1000,easing:'cubic-bezier(.4,0,.2,1)'});
+}
+/* phones open the share sheet, computers copy the link, and if both are blocked the link is shown */
+async function share(){
+  const at=location.hostname.endsWith('github.io')?location.origin+location.pathname:HOME,url=`${at}#beat-${S.score}-${S.seed.toString(36)}`;
+  const text=S.goal?`I got ${fmt(S.score)}, you had ${fmt(S.goal)}. Your turn, same charts:`:`I scored ${fmt(S.score)} on Guess The $tonk. Beat me on the same charts:`;
+  snd.tick();
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches)try{await navigator.share({text,url});return}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(`${text} ${url}`);const b=$('share'),t=b.textContent;if(t!=='Link copied'){b.textContent='Link copied';setTimeout(()=>{if(b.textContent==='Link copied')b.textContent=t},2200)}}
+  catch{$('linkbox').hidden=false;const f=$('link');f.value=url;f.focus();f.select()}
 }
 /* score over the run, drawn like an equity curve, with the misses marked */
 function curve(){
@@ -762,18 +896,19 @@ const curveWatch=new ResizeObserver(curve);curveWatch.observe($('curve'));
 function setRange(r){
   hold();prefs.range=r;save();
   for(const b of $('ranges').children)b.setAttribute('aria-pressed',b.dataset.r===r);
-  const c=BY[S.t];if(c)chart.show(c,r,300);
+  const c=BY[S.t];if(c)chart.show(c,r,300);placeStory();
 }
 $('ranges').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.r!==prefs.range){snd.tick();setRange(b.dataset.r)}});
 $('opts').addEventListener('click',e=>{const b=e.target.closest('button');if(b)answer(b.dataset.t)});
 $('cv').addEventListener('pointerdown',hold);
-$('start').onclick=begin;$('again').onclick=begin;$('next').onclick=next;$('fifty').onclick=half;
+$('start').onclick=begin;$('again').onclick=begin;$('next').onclick=next;$('fifty').onclick=half;$('allin').onclick=arm;$('share').onclick=share;
 const RS=['1M','1Y','5Y'];
 addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey||e.repeat||e.target.matches?.('input')||isOpen())return;
   const k=e.key.toLowerCase();
   if(S.phase==='play'&&'1234'.includes(k)){answer(S.opts[k-1])}
   else if(k==='f')half();
+  else if(k==='a')arm();
   else if(k==='m'){$('mute').click()}
   else if((k==='arrowleft'||k==='arrowright')&&S.phase!=='over'&&COS.length){const i=clamp(RS.indexOf(prefs.range)+(k==='arrowleft'?-1:1),0,2);if(RS[i]!==prefs.range){snd.tick();setRange(RS[i])}e.preventDefault()}
   else if((k==='enter'||k===' ')&&!e.target.closest?.('button,a')){if(S.phase==='reveal')next();else if(S.phase!=='play'&&COS.length)begin();e.preventDefault()}
@@ -810,15 +945,22 @@ for(const t of ['touchend','click'])addEventListener(t,()=>{if(snd.ready())snd.i
 /* ---------- start ---------- */
 function boot(saved){
   theme();volume();const go=$('start');go.disabled=true;
-  if(prefs.best){$('best0').hidden=false;$('best0').replaceChildren('Personal best ',el('b','',fmt(prefs.best)))}
   if(!COS.length)load(JSON.parse($('prices').textContent));
   const end=day(days[days.length-1]);$('src').textContent=`${COS.length} companies, real prices to ${end.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}.`;
   go.disabled=false;go.textContent='Start';
   const old=saved&&saved.S;
   if(old&&old.phase!=='start'&&[old.t,...old.opts,...old.log.flatMap(x=>[x.t,x.pick])].every(t=>BY[t])){
-    S=old;shown=S.score;if(S.phase==='over')results(false);else stage(false);setRange(prefs.range);return}
-  S.t=COS[Math.random()*COS.length|0].t;setRange(RS.includes(prefs.range)?prefs.range:'1Y');
+    S=Object.assign(fresh(),old);S.seed=S.seed||newSeed();shown=S.score;if(S.phase==='over')results(false);else stage(false);setRange(prefs.range);return}
+  welcome();
 }
+/* the start screen, or a friend's challenge when the link carries one */
+function welcome(){
+  readDare();S=fresh();S.t=dare?order(dare.seed)[COS.length-1]:COS[Math.random()*COS.length|0].t;phase();
+  $('best0').hidden=!prefs.best;$('best0').replaceChildren('Personal best ',el('b','',fmt(prefs.best)),`, ${RANKS[rank(prefs.best)][0]}`);
+  if(dare){$('lead').textContent=`Beat ${fmt(dare.goal)}`;$('rules').textContent=`Your friend scored ${fmt(dare.goal)}. You get the same charts in the same order. Three misses and you’re out.`;$('start').textContent='Take the challenge'}
+  setRange(RS.includes(prefs.range)?prefs.range:'1Y');
+}
+addEventListener('hashchange',()=>{if(/^#beat-/.test(location.hash)&&S.phase!=='play'&&S.phase!=='reveal'&&COS.length)welcome()});
 document.fonts?.ready.then(()=>chart.paint());
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));
 hot?.ready?hot.ready(d=>boot(d)):boot(hot?.data);
