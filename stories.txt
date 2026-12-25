@@ -117,3 +117,4 @@ VZ|2026-01-30||Its best subscriber gains in years, plus a $25 billion buyback.
 WMT|2026-08-20||Sales growth disappointed, even though profit beat forecasts.
 XOM|2026-12-11||Its worst day since April 2025, as oil prices tumbled.
 ZM|2026-01-26||An analyst called its stake in the AI startup Anthropic a hidden gem.
+ANT|2026-12-18||It topped $2 trillion in value, with index funds set to buy ahead of its Nasdaq-100 debut.
