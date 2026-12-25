@@ -1,4 +1,4 @@
-# Tape Reader
+# Guess The $tonk
 
 Name the stock from its candlestick chart. Three lives, two 50/50s, and more points for fast answers and long streaks.
 
@@ -8,6 +8,7 @@ Name the stock from its candlestick chart. Three lives, two 50/50s, and more poi
 
 - `game.html` holds the page, styles and code.
 - `data.json` holds the prices: 119 companies, one per line.
+- `preview.png` is the picture shown when the link is sent in a message, `icon.png` the home screen icon.
 - Run `python3 build.py` to combine them into `index.html`.
 
 ## Data
